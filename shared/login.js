@@ -92,7 +92,32 @@ export function telaLogin({ sistema = 'SIGEP', descricao = 'Gestão de processos
 
 // Liga o comportamento. No lab não há servidor: a senha "errada" mostra o erro e o usuário "semacesso", a falta
 // de permissão; qualquer outro login entra. No sistema real, o servidor chama o GSI (POST /Authenticate).
-export function ligarLogin(raiz, { aoEntrar = () => {} } = {}) {
+// Login pelo gov.br = página do SmartPass (Keycloak da plataforma, realm plataforma-gov), com OIDC + PKCE.
+// ponytail: o lab usa o client do portal (dev) só para mostrar a página; a volta cai no portal, não no sistema.
+// Sistema real: client próprio no SmartPass (pedir à X-VIA), redirect_uri do sistema e o verifier guardado no servidor.
+export const SMARTPASS_DEV = {
+  authorize: 'https://login.dev.pgd.ms.gov.br/realms/plataforma-gov/protocol/openid-connect/auth',
+  clientId: 'plataformagov-auth-service',
+  redirectUri: 'https://portal.dev.pgd.ms.gov.br/v1/auth/callback',
+  scope: 'openid profile email groups',
+};
+
+const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const aleatorio = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
+
+// Monta a URL de autorização com state, nonce e PKCE (S256). Sem PKCE o SmartPass recusa.
+export async function urlSmartPass(cfg = SMARTPASS_DEV) {
+  const verifier = aleatorio();
+  const challenge = b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+  const q = new URLSearchParams({
+    client_id: cfg.clientId, response_type: 'code', redirect_uri: cfg.redirectUri, scope: cfg.scope,
+    state: aleatorio(), nonce: aleatorio(), code_challenge: challenge, code_challenge_method: 'S256',
+  });
+  return `${cfg.authorize}?${q}`;
+}
+
+// irGovbr: o que fazer com a URL do SmartPass (padrão: abrir na própria janela).
+export function ligarLogin(raiz, { aoEntrar = () => {}, irGovbr = (url) => window.top.location.assign(url) } = {}) {
   const form = raiz.querySelector('.lab-login-form');
   if (!form) return;
   const caixa = form.querySelector('[data-aviso]');
@@ -107,10 +132,11 @@ export function ligarLogin(raiz, { aoEntrar = () => {} } = {}) {
     e.currentTarget.setAttribute('label', aberta ? 'Mostrar senha' : 'Esconder senha');
   });
 
-  form.querySelector('[data-govbr]')?.addEventListener('click', (e) => {
-    e.currentTarget.setAttribute('aria-busy', 'true');
-    e.currentTarget.textContent = 'Abrindo o gov.br…';
-    setTimeout(() => aoEntrar({ usuario: 'Ana Ribeiro', via: 'gov.br' }), 600); // ponytail: no real, redireciona ao SSO
+  form.querySelector('[data-govbr]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    b.setAttribute('aria-busy', 'true');
+    irGovbr(await urlSmartPass());
+    b.removeAttribute('aria-busy');
   });
 
   form.addEventListener('submit', (e) => {
