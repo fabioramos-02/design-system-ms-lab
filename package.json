@@ -6,11 +6,17 @@
   "description": "Laboratório de evolução do Design System MS para sistemas internos e painéis de BI",
   "scripts": {
     "storybook": "storybook dev -p 6007 --host localhost",
-    "build-storybook": "storybook build -o storybook-static"
+    "build-storybook": "storybook build -o storybook-static",
+    "copiar-ds": "node scripts/copiar-ds.mjs",
+    "prestorybook": "npm run copiar-ds",
+    "prebuild-storybook": "npm run copiar-ds",
+    "publicar": "npm run build-storybook && gh-pages -d storybook-static --nojekyll"
   },
   "devDependencies": {
+    "@plataforma-xvia/ds-wc": "0.17.2",
     "@storybook/addon-docs": "^10.4.6",
     "@storybook/html-vite": "^10.4.6",
+    "gh-pages": "6.3.0",
     "remark-gfm": "^4.0.1",
     "storybook": "^10.4.6",
     "vite": "^7.3.0"

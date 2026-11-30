@@ -1,6 +1,7 @@
 // SIGEP — POC de sistema interno feito com o Design System MS (dados fictícios).
 // Rotas por hash: #/inicio, #/processos, #/processos/novo, #/processos/<id>/editar
 import { moldura, status } from '../../shared/ui.js?v=20261125c';
+import { telaLogin, ligarLogin } from '../../shared/login.js?v=20261130';
 import { gerarProcessos, SITUACOES, ORGAOS, PESSOAS, ASSUNTOS } from '../../shared/dados.js?v=20261125c';
 
 const CHAVE = 'sigep-poc-processos';
@@ -28,7 +29,17 @@ function avisar(msg, desfazer) {
 
 /* ---------- Roteador ---------- */
 const MENU = [['Início', '#/inicio'], ['Processos', '#/processos'], ['Novo processo', '#/processos/novo'], ['Relatórios', '#/relatorios'], ['Configurações', '#/config']];
+// Login antes de tudo. ?layout=a|b|c troca o layout (em decisão) para demonstrar.
+// ponytail: login só na memória; recarregar a página volta para o login.
+let logado = false;
 function render() {
+  if (!logado) {
+    const layout = new URLSearchParams(location.search).get('layout') || 'a';
+    app.innerHTML = telaLogin({ base: '../../', layout: /^[abc]$/.test(layout) ? layout : 'a' });
+    ligarLogin(app, { aoEntrar: () => { logado = true; render(); } });
+    document.title = 'Entrar — SIGEP (POC)';
+    return;
+  }
   const rota = location.hash.slice(1) || '/inicio';
   let atual = '#/inicio', html, depois;
   if (rota === '/inicio') [html, depois] = inicio();
