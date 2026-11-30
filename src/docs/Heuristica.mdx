@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { achados, RESPOSTA } from './heuristica-dados.js';
+
+<Meta title="Comece aqui/Da heurística ao DS" />
+
+export const conta = (campo, valor) => achados.filter((a) => a[campo] === valor).length;
+export const codigo = (t) => t.split('`').map((p, i) => (i % 2 ? <code key={i}>{p}</code> : p));
+
+# O problema que o Gilson achou, e como o DS resolve
+
+O **Gilson** (UX da UCQI, no time da Thereza) fez uma análise heurística de telas de dois sistemas do Estado: o
+**IAGRO** (Cadastro de equipe, no app) e o **SGDE** (Frequência do Diário de classe e Edição da Matriz do curso). Cada
+problema foi classificado pela heurística de usabilidade que desobedece e pelo grau: grave, alta, média ou baixa.
+
+Esta página pega cada achado dele e responde: **o DS oficial já resolve, o lab resolve, ou ainda falta?** Os prints
+são do estudo dele, com nomes e dados pessoais tarjados.
+
+<div className="dx-placar dx-placar--4">
+  <div className="grave"><b>0</b><span>graves</span></div>
+  <div className="alta"><b>{conta('grau', 'Alta')}</b><span>altas</span></div>
+  <div className="media"><b>{conta('grau', 'Média')}</b><span>médias</span></div>
+  <div className="baixa"><b>{conta('grau', 'Baixa')}</b><span>baixas</span></div>
+</div>
+
+<div className="dx-placar">
+  <div className="existe"><b>{conta('resposta', 'oficial')}</b><span>o <strong>DS oficial</strong> já resolve</span></div>
+  <div className="variacao"><b>{conta('resposta', 'lab')}</b><span>o <strong>lab</strong> resolve</span></div>
+  <div className="falta"><b>{conta('resposta', 'falta')}</b><span><strong>faltam</strong>: viram o próximo passo</span></div>
+</div>
+
+## O que isso mostra
+
+- **Quase tudo já tem resposta no DS oficial.** Os sistemas não usam o DS, e por isso cada tela inventa espaço, cor,
+  card e botão. A mesma conclusão do [Mapa do que existe](?path=/docs/comece-aqui-mapa-do-que-existe--docs): não falta
+  componente, falta padrão e uso.
+- **A Frequência do SGDE refeita com o DS** responde aos 6 achados dela de uma vez:
+  [veja o antes e depois](?path=/story/telas-sgde-frequência--antes-e-depois).
+- **Faltam dois padrões de sistema interno:** o formulário longo em etapas (achado 5) e o rascunho para continuar
+  depois (achado 21). São o próximo passo do lab, para fazer junto com o Gilson.
+
+## Os 21 achados
+
+<div className="dx-heur">
+  {achados.map((a) => (
+    <article key={a.n} id={`achado-${a.n}`} className="dx-heur__item">
+      <a className="dx-heur__print" href={`heuristica/achado-${String(a.n).padStart(2, '0')}.webp`} target="_blank" rel="noopener">
+        <img src={`heuristica/achado-${String(a.n).padStart(2, '0')}.webp`} alt={`Print do achado ${a.n}: ${a.tela}`} loading="lazy" />
+      </a>
+      <div>
+        <p className="dx-heur__meta"><b>{String(a.n).padStart(2, '0')}</b> · {a.tela}</p>
+        <p className="dx-heur__achado">{a.achado}</p>
+        <p className="dx-heur__tags">
+          <span className={`grau grau--${a.grau.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}`}>{a.grau}</span>
+          <span className="muted">{a.heuristica}</span>
+        </p>
+        <p className="dx-heur__como">
+          <span className={`st ${RESPOSTA[a.resposta][0]}`}>{RESPOSTA[a.resposta][1]}</span> {codigo(a.como)}
+          {a.link ? <> <a href={a.link[1]}>{a.link[0]} →</a></> : null}
+        </p>
+      </div>
+    </article>
+  ))}
+</div>
+
+## De onde veio
+
+Análise heurística do Gilson, recebida em 30/11/2026 (PDF com 21 fichas e a capa com a contagem por grau). A resposta
+de cada achado é da SETDIG e confere com as fichas do DS oficial na versão 0.17.2 (`@plataforma-xvia/ds-wc`).

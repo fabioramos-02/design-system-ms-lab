@@ -212,3 +212,25 @@ html, body { background: var(--ds-color-background); }
 
 /* Campo dentro do rótulo: o texto digitado não herda o peso do rótulo */
 .lab-field .lab-input, .lab-field .lab-select { font-weight: 400; color: var(--ds-color-text-default); }
+
+/* Antes e depois da Frequência do SGDE (achados do Gilson) */
+.lab-ad { padding: 24px; display: grid; gap: 16px; background: var(--ds-color-background); min-height: 100vh; }
+.lab-ad__topo h1 { margin: 0 0 4px; }
+.lab-ad__topo p { margin: 0; max-width: 90ch; }
+.lab-ad__lados { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px; align-items: start; }
+.lab-ad__antes { margin: 0; position: sticky; top: 16px; }
+.lab-ad__antes img { width: 100%; display: block; border: 1px solid var(--ds-color-border); border-radius: 10px; }
+.lab-ad__antes figcaption, .lab-ad__rotulo { margin: 0 0 8px; font-size: 14px; color: var(--ds-color-text-muted); }
+.lab-ad__tela { display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--ds-color-border); border-radius: 10px; overflow: hidden; background: var(--ds-color-surface, #fff); }
+.lab-ad__menu { position: relative; }
+.lab-ad__menu > .lab-marca { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.lab-ad__conteudo { padding: 16px 20px 24px; display: grid; gap: 14px; min-width: 0; }
+.lab-ad__linha { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: start; }
+.lab-ad__filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 12px; border: 1px solid var(--ds-color-border); border-radius: 10px; }
+.lab-ad__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.lab-ad__dados { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 14px; }
+.lab-ad__dados dt { color: var(--ds-color-text-muted); } .lab-ad__dados dd { margin: 0; font-weight: 600; }
+.lab-marca { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-color-status-danger-fg); color: #fff; font: 800 12px/1 var(--ds-font-family-heading); text-decoration: none; margin-top: 4px; }
+.lab-marca:hover, .lab-marca:focus-visible { outline: 3px solid var(--ds-color-status-danger-bg); }
+@media (max-width: 1100px) { .lab-ad__lados { grid-template-columns: 1fr; } .lab-ad__antes { position: static; } }
+@media (max-width: 768px) { .lab-ad { padding: 16px; } .lab-ad__tela { grid-template-columns: 1fr; } .lab-ad__menu > .lab-marca { position: static; margin: 8px; } }
