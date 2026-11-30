@@ -1,0 +1,304 @@
+/*
+ * Defesa contra FOUCE: um custom element que ainda não passou pelo
+ * primeiro render do Stencil (sem a classe `hydrated`, que tanto o hydrate
+ * server-side quanto o runtime no cliente estampam) já ocupa espaço e não
+ * mostra texto cru. Nunca `display: none`, nunca sobre conteúdo pré-renderizado
+ * (que chega com `hydrated`) e nunca sobre o ds-news-card, que é conteúdo
+ * indexável e legível sem JavaScript.
+ */
+ds-button:not(.hydrated) {
+  display: inline-flex;
+  min-height: var(--ds-size-control-md);
+  visibility: hidden;
+}
+
+/* Controles que só chegam completos depois do upgrade quando renderizados pelo
+   caminho client (wrappers React sem SSR, SPA): reservam a altura de um controle
+   e escondem o texto cru até o custom element assumir. O mesmo elemento vindo do
+   servidor já traz `hydrated` e não é afetado. */
+ds-search:not(.hydrated),
+ds-select:not(.hydrated),
+ds-multi-select:not(.hydrated),
+ds-combobox:not(.hydrated),
+ds-checkbox:not(.hydrated),
+ds-radio:not(.hydrated),
+ds-switch:not(.hydrated),
+ds-pagination:not(.hydrated),
+ds-rating:not(.hydrated) {
+  display: block;
+  min-height: var(--ds-size-control-md);
+  visibility: hidden;
+}
+
+/* ds-input: rótulo em cima + controle (ds-textarea reserva três linhas, em
+   ds-textarea). O mesmo elemento vindo do servidor já traz `hydrated`. */
+ds-input:not(.hydrated) {
+  display: block;
+  min-height: calc(var(--ds-size-control-md) + var(--ds-font-line-height-20) + var(--ds-space-1));
+  visibility: hidden;
+}
+
+/* ds-textarea: rótulo + três linhas de texto (rows padrão) + contador. */
+ds-textarea:not(.hydrated) {
+  display: block;
+  min-height: calc(
+    3 * var(--ds-font-line-height-24) + 2 * var(--ds-space-2) + 2 * var(--ds-font-line-height-20) +
+      2 * var(--ds-space-1)
+  );
+  visibility: hidden;
+}
+
+/* ds-range */
+
+/* Deslizante no caminho client: reserva o rótulo, o valor flutuante, a trilha e
+   a escala; sem JavaScript o input nativo chega do servidor com `hydrated`. */
+ds-range:not(.hydrated) {
+  display: block;
+  min-height: calc(var(--ds-size-control-lg) + var(--ds-space-6));
+  visibility: hidden;
+}
+
+/* /ds-range */
+
+/* ds-number-input */
+
+/* Campo numérico no caminho client: reserva rótulo e controle. */
+ds-number-input:not(.hydrated) {
+  display: block;
+  min-height: calc(var(--ds-size-control-md) + var(--ds-space-5));
+  visibility: hidden;
+}
+
+/* /ds-number-input */
+
+/* ds-code-input */
+
+/* Código OTP no caminho client: reserva rótulo e a linha de caixas. */
+ds-code-input:not(.hydrated) {
+  display: block;
+  min-height: calc(var(--ds-size-control-lg) + var(--ds-space-5));
+  visibility: hidden;
+}
+
+/* /ds-code-input */
+
+/* ds-file-drop */
+
+/* Área de envio no caminho client: reserva a área tracejada (ícone, texto e
+   linha de ajuda) para a página não pular. */
+ds-file-drop:not(.hydrated) {
+  display: block;
+  min-height: calc(3 * var(--ds-size-control-lg));
+  visibility: hidden;
+}
+
+/* /ds-file-drop */
+
+ds-accordion:not(:defined),
+ds-accordion-item:not(:defined),
+ds-news-card:not(:defined),
+ds-carousel:not(:defined),
+ds-feedback:not(:defined),
+ds-navbar:not(:defined) {
+  display: block;
+}
+
+/* ds-summary-card: o texto do resumo é conteúdo; antes do upgrade ele aparece
+   como texto corrido num bloco, nunca escondido. */
+ds-summary-card:not(:defined) {
+  display: block;
+}
+
+/* /ds-summary-card */
+
+/* ds-drawer: bloco desde o primeiro paint, para o logotipo slotado não ficar em linha. */
+ds-drawer:not(:defined) {
+  display: block;
+}
+
+/* ds-player no caminho client: reserva a altura da pílula até o custom element assumir. */
+ds-player:not(.hydrated) {
+  display: block;
+  min-height: var(--ds-size-control-lg);
+}
+
+/* Item de acordeão no caminho client: o texto solto que vira o painel não
+   aparece, e o host desenha a moldura de um item fechado (mesmas medidas do
+   componente) até o custom element assumir. Só com scripts ativos: sem
+   JavaScript o conteúdo continua legível como texto. */
+@media (scripting: enabled) {
+  /* Card no caminho client (wrapper React, estado no navegador): a moldura do
+     cartão aparece desde o primeiro paint; o título entra com o upgrade. */
+  ds-card:not(.hydrated) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-4);
+    box-sizing: border-box;
+    padding: var(--ds-space-5);
+    color: var(--ds-color-text-default);
+    background: var(--ds-color-surface);
+    border: var(--ds-size-border-width) solid var(--ds-color-border);
+    border-radius: var(--ds-radius-sm);
+    box-shadow: var(--ds-shadow-sm);
+  }
+
+  ds-accordion-item:not(.hydrated) {
+    display: block;
+    box-sizing: border-box;
+    min-height: calc(
+      var(--ds-size-control-lg) + 2 * var(--ds-space-4) + 2 * var(--ds-size-border-width)
+    );
+    background: var(--ds-color-surface);
+    border: var(--ds-size-border-width) solid var(--ds-color-border);
+    border-radius: var(--ds-radius-sm);
+  }
+
+  ds-accordion-item:not(.hydrated, :first-of-type) {
+    margin-top: calc(-1 * var(--ds-size-border-width));
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  ds-accordion-item:not(.hydrated, :last-of-type) {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  ds-accordion-item:not(.hydrated) > * {
+    display: none;
+  }
+}
+
+/* ds-segment-button: grupo de rádios no caminho client — reserva a altura de
+   um controle e esconde o texto cru até o custom element assumir. */
+ds-segment-button:not(.hydrated) {
+  display: block;
+  min-height: var(--ds-size-control-md);
+  visibility: hidden;
+}
+
+/* ds-toggle: botão no caminho client — mesma reserva do ds-button. */
+ds-toggle:not(.hydrated) {
+  display: inline-flex;
+  min-height: var(--ds-size-control-md);
+  visibility: hidden;
+}
+
+/* ds-split-button: ação principal no caminho client — mesma reserva do ds-button. */
+ds-split-button:not(.hydrated) {
+  display: inline-flex;
+  min-height: var(--ds-size-control-md);
+  visibility: hidden;
+}
+
+/* ds-context-menu: o gatilho slotado é um ds-button (já coberto acima); o host só
+   precisa ser caixa em linha para o menu se posicionar. */
+ds-context-menu:not(:defined) {
+  display: inline-block;
+}
+
+/* Os controles do carrossel só existem depois da hidratação; a trilha já rola
+   por gesto/teclado. Nada a esconder. */
+
+/* ds-image: no caminho client a caixa já reserva a proporção pedida, com o fundo
+   cinza do placeholder, até o custom element assumir. */
+ds-image:not(.hydrated) {
+  display: block;
+  background: var(--ds-color-surface-muted);
+}
+
+ds-image:not(.hydrated)[ratio="1:1"] {
+  aspect-ratio: 1 / 1;
+}
+
+ds-image:not(.hydrated)[ratio="3:2"] {
+  aspect-ratio: 3 / 2;
+}
+
+ds-image:not(.hydrated)[ratio="3:4"] {
+  aspect-ratio: 3 / 4;
+}
+
+ds-image:not(.hydrated)[ratio="4:3"] {
+  aspect-ratio: 4 / 3;
+}
+
+ds-image:not(.hydrated)[ratio="16:9"] {
+  aspect-ratio: 16 / 9;
+}
+
+ds-image:not(.hydrated)[ratio="21:9"] {
+  aspect-ratio: 21 / 9;
+}
+
+/* /ds-image */
+
+/* ds-tabs: no caminho client a fileira já ocupa a altura de um controle e as abas
+   ficam lado a lado, sem o texto cru empilhar, até o custom element assumir. */
+ds-tabs:not(.hydrated) {
+  display: flex;
+  min-height: var(--ds-size-control-md);
+}
+
+ds-tabs:not(.hydrated)[orientation="vertical"] {
+  flex-direction: column;
+}
+
+ds-tab:not(.hydrated) {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  visibility: hidden;
+}
+
+/* /ds-tabs */
+
+/* ds-alert: conteúdo puro; só garante o bloco antes do upgrade. */
+ds-alert:not(:defined) {
+  display: block;
+}
+
+/* /ds-alert */
+
+/* ds-tooltip: o gatilho (slot) já é visível e funcional antes do upgrade. */
+ds-tooltip:not(:defined) {
+  display: inline-block;
+}
+
+/* /ds-tooltip */
+
+/* ds-empty-state: conteúdo puro; só garante o bloco antes do upgrade. */
+ds-empty-state:not(:defined) {
+  display: block;
+}
+
+/* /ds-empty-state */
+
+/* ds-cookie-banner: no caminho client a faixa é fixa no rodapé; o texto cru não
+   deve piscar no fluxo da página até o upgrade. Sem JavaScript fica legível. */
+ds-cookie-banner:not(:defined) {
+  display: block;
+}
+
+@media (scripting: enabled) {
+  ds-cookie-banner:not(.hydrated) {
+    visibility: hidden;
+  }
+}
+
+/* /ds-cookie-banner */
+
+/* ds-announcement-bar: conteúdo puro no fluxo; a faixa reserva a altura de um
+   controle antes do upgrade para o topo da página não pular. */
+ds-announcement-bar:not(:defined) {
+  display: block;
+  min-height: var(--ds-size-control-md);
+}
+
+/* /ds-announcement-bar */
+
+/* `hidden` no host precisa vencer o `display` que cada componente dá a si mesmo
+   (`:host { display: block }`): sem isto o atributo não esconde o elemento. */
+[hidden] {
+  display: none !important;
+}

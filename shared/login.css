@@ -1,0 +1,52 @@
+/* Login de sistema interno. Os campos, botões, avisos, topo e rodapé são componentes do DS oficial (ds-wc);
+ * aqui fica só a composição da página nos três layouts e o botão gov.br (que o DS ainda não tem). */
+
+.lab-login { margin: -24px; /* anula o respiro do .lab, como a .lab-shell */ min-height: 100vh; font-size: var(--ds-font-size-16);display: grid; grid-template-rows: auto 1fr auto; background: var(--ds-color-surface-muted); }
+.lab-login-corpo { display: flex; align-items: center; justify-content: center; gap: var(--ds-spacing-64); padding: var(--ds-spacing-40) var(--ds-spacing-24); min-width: 0; }
+.lab-login ds-info-system { display: block; padding: var(--ds-spacing-8) var(--ds-spacing-24); background: var(--ds-color-surface); border-top: 1px solid var(--ds-color-border); }
+
+.lab-login-cartao { width: min(420px, 100%); background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-sm); padding: var(--ds-spacing-32); }
+.lab-login-form { display: grid; gap: var(--ds-spacing-16); }
+.lab-login-form h1 { margin: 0; font: var(--ds-font-weight-bold) var(--ds-font-size-24) / 1.25 var(--ds-font-family-heading); color: var(--ds-color-text-default); }
+.lab-login-sub { margin: calc(-1 * var(--ds-spacing-8)) 0 0; color: var(--ds-color-text-muted); }
+.lab-login-campos { display: grid; gap: var(--ds-spacing-16); }
+.lab-login-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-spacing-8); }
+.lab-login-links:has(> :only-child) { justify-content: center; }
+.lab-login-aviso ul { margin: var(--ds-spacing-4) 0 0; padding-left: var(--ds-spacing-20); }
+.lab-login-aviso a { color: inherit; }
+[data-aviso]:empty { display: none; }
+
+/* Botão "Entrar com gov.br", no padrão do gov.br (Design System do Governo Federal). Falta no DS MS. */
+.lab-govbr { --lab-govbr: #1351b4; --lab-govbr-hover: #0c326f; /* ponytail: cor de marca do gov.br, não há token no DS MS */
+  display: flex; align-items: center; justify-content: center; gap: .35em; width: 100%; min-height: 48px; padding: 0 var(--ds-spacing-24);
+  border: 0; border-radius: 100em; background: var(--lab-govbr); color: #fff; cursor: pointer;
+  font: var(--ds-font-weight-semibold) var(--ds-font-size-16) var(--ds-font-family-sans); }
+.lab-govbr b { font-weight: var(--ds-font-weight-black); }
+.lab-govbr:hover:not(:disabled) { background: var(--lab-govbr-hover); }
+.lab-govbr:focus-visible { outline: 3px solid var(--ds-color-brand-golden); outline-offset: 2px; }
+.lab-govbr:disabled { background: var(--ds-color-neutral-300); color: var(--ds-color-text-muted); cursor: not-allowed; }
+.lab-govbr[aria-busy='true'] { opacity: .8; cursor: progress; }
+
+/* B. Tela dividida: formulário à esquerda, marca do sistema à direita (some no celular). */
+.lab-login--b .lab-login-corpo { padding: 0; align-items: stretch; gap: 0; }
+.lab-login-lado { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--ds-color-surface); padding: var(--ds-spacing-40) var(--ds-spacing-24); }
+.lab-login-lado .lab-login-form { width: min(400px, 100%); }
+.lab-login-marca { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--ds-spacing-8); padding: var(--ds-spacing-56);
+  background: linear-gradient(135deg, var(--ds-color-brand-skyline), var(--ds-color-primary-900)); color: var(--ds-color-neutral-0); }
+.lab-login-marca img { width: 72px; filter: brightness(0) invert(1); }
+.lab-login-marca strong { font: var(--ds-font-weight-black) var(--ds-font-size-48) / 1.1 var(--ds-font-family-heading); }
+.lab-login-marca span { font-size: var(--ds-font-size-20); max-width: 24ch; }
+
+/* C. Sistema ao lado: o que o sistema faz à esquerda, cartão à direita. */
+.lab-login-sobre { flex: 1; max-width: 520px; color: var(--ds-color-text-muted); }
+.lab-login-nome { margin: 0 0 var(--ds-spacing-8); font: var(--ds-font-weight-black) var(--ds-font-size-40) / 1.1 var(--ds-font-family-heading); color: var(--ds-color-brand-skyline); }
+.lab-login-sobre ul { padding-left: var(--ds-spacing-20); line-height: 1.8; }
+
+@media (max-width: 768px) {
+  .lab-login-corpo { flex-direction: column; gap: var(--ds-spacing-24); padding: var(--ds-spacing-24) var(--ds-spacing-16); }
+  .lab-login-cartao { padding: var(--ds-spacing-24) var(--ds-spacing-16); }
+  .lab-login-marca { display: none; }
+  .lab-login-sobre { max-width: none; }
+  .lab-login-sobre ul { display: none; }
+  .lab-login-nome { font-size: var(--ds-font-size-32); }
+}

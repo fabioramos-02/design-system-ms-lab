@@ -1,0 +1,6 @@
+import{t as r,p as d}from"./ui-CLwR_nP4.js";const n={title:"Comece aqui/Densidade",parameters:{layout:"padded"}},s=(t,a,o)=>`
+  <section class="lab" data-density="${t}" style="padding:0;margin-bottom:24px">
+    <h2 style="display:flex;justify-content:space-between;margin-bottom:8px">${a}<span class="muted" style="font-size:13px;font-weight:400">${o}</span></h2>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><input class="lab-input" placeholder="Buscar" aria-label="Buscar (${a})"><button class="lab-btn lab-btn--primary">Filtrar</button></div>
+    ${r({caption:`Densidade ${a.toLowerCase()}`,linhas:d.slice(0,3)})}
+  </section>`,e={name:"As três densidades",render:()=>`<div>${s("comfortable","Confortável","Portal do cidadão")}${s("default","Padrão","Uso geral")}${s("compact","Compacta","Sistemas internos e BI")}</div>`},i=["TresDensidades"];e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:"{\n  name: 'As três densidades',\n  render: () => `<div>${bloco('comfortable', 'Confortável', 'Portal do cidadão')}${bloco('default', 'Padrão', 'Uso geral')}${bloco('compact', 'Compacta', 'Sistemas internos e BI')}</div>`\n}",...e.parameters?.docs?.source}}};const c=Object.freeze(Object.defineProperty({__proto__:null,TresDensidades:e,__namedExportsOrder:i,default:n},Symbol.toStringTag,{value:"Module"}));export{c as D,e as T};
