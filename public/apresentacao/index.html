@@ -68,7 +68,7 @@
   .reveal .present .trilho li { animation: sobe .5s calc(var(--i) * .12s) both cubic-bezier(.2, 0, 0, 1); }
   @keyframes sobe { from { opacity: 0; transform: translateY(18px); } }
 
-  /* Descobrimos: placar 12 × 6 */
+  /* Descobrimos: placar 12 × 8 */
   .placar { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; margin-top: .5em; }
   .placar > div { border-radius: 18px; padding: 20px 24px; }
   .lado-a { background: var(--ds-color-primary-50); border: 2px solid var(--ds-color-primary-200); }
@@ -142,18 +142,19 @@
     <div class="placar">
       <div class="lado-a"><span class="grande">12</span><span class="rot">componentes que <b>já existem</b> no DS oficial</span>
         <div class="pilha"><i>ds-table</i><i>ds-pagination</i><i>ds-status</i><i>ds-drawer</i><i>ds-menu</i><i>ds-app-bar</i><i>ds-topbar</i><i>ds-kpi</i><i>ds-chart</i><i>ds-filter-group</i><i>ds-multi-select</i><i>ds-info-system</i></div></div>
-      <div class="lado-b"><span class="grande">6</span><span class="rot">padrões e variações que <b>faltam</b></span>
-        <div class="pilha"><i>densidade</i><i>toolbar</i><i>ações em lote</i><i>master-detail</i><i>contêiner de gráfico</i><i>paleta de dados</i></div></div>
+      <div class="lado-b"><span class="grande">8</span><span class="rot">padrões e variações que <b>faltam</b></span>
+        <div class="pilha"><i>densidade</i><i>toolbar</i><i>ações em lote</i><i>master-detail</i><i>contêiner de gráfico</i><i>paleta de dados</i><i>login de sistema</i><i>botão gov.br</i></div></div>
     </div>
-    <div class="barra-prop" aria-hidden="true"><span style="flex:12"></span><span style="flex:6"></span></div>
+    <div class="barra-prop" aria-hidden="true"><span style="flex:12"></span><span style="flex:8"></span></div>
   </section>
   <section>
     <div class="faixa">Os padrões</div>
-    <h2>Seis padrões, cada um nas <span class="marca">5 perguntas</span></h2>
-    <div class="cols" style="--n:3">
+    <h2>Sete padrões, cada um nas <span class="marca">5 perguntas</span></h2>
+    <div class="cols" style="--n:4">
       <div class="card"><b>Toolbar e filtros</b>Busca, filtros, até 2 ações; filtros aplicados viram chips.</div>
       <div class="card"><b>Ações em lote</b>Marcar vários e agir de uma vez, com "N selecionados".</div>
       <div class="card"><b>Master-detail</b>Lista e detalhe na mesma tela, sem perder o lugar.</div>
+      <div class="card"><b>Login de sistema</b>gov.br, login de rede ou os dois, com componentes do DS oficial.</div>
       <div class="card verde"><b>Barra de filtros</b>Período, órgão, canal: valem para o painel todo.</div>
       <div class="card verde"><b>Contêiner de gráfico</b>Título com o achado, fonte, atualização e "ver como tabela".</div>
       <div class="card verde"><b>Paleta de dados</b>Cores de série separadas das cores de situação.</div>
@@ -168,6 +169,7 @@
       <div>
         <h2 style="font-size:1.15em">SIGEP: um sistema do governo, com cara de governo</h2>
         <ul class="lista">
+          <li>Abre pelo login (gov.br e login de rede), feito com componentes do DS oficial.</li>
           <li>Moldura do DS: faixa ms.gov.br, barra do sistema, menu lateral e rodapé técnico.</li>
           <li>Listagem com busca, filtros, ordenação e paginação.</li>
           <li>Ações em lote, detalhe ao lado, cadastro com validação, edição e exclusão com "Desfazer".</li>
