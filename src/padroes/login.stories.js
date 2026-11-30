@@ -14,7 +14,7 @@ export default {
     raiz.innerHTML = telaLogin(args);
     ligarLogin(raiz, { aoEntrar: ({ usuario, via }) => {
       raiz.querySelector('[data-aviso]').innerHTML = `<ds-alert tone="success" heading="Entrou como ${usuario}">Via ${via}. No sistema, aqui abre a página inicial.</ds-alert>`;
-    } });
+    }, irGovbr: (url) => window.open(url, '_blank', 'noopener') }); // no Storybook, o SmartPass abre em outra aba
     return raiz;
   },
   parameters: { layout: 'fullscreen', densidadeFixa: 'default', docs: { story: { inline: false, height: '760px' }, description: { component: `
@@ -28,12 +28,14 @@ ${cinco({
 - **Ordem fixa:** gov.br em cima (o caminho preferido), o separador "ou use o login de rede", depois **Usuário → Órgão → Senha** e o botão **Entrar**. O órgão completa o usuário; a senha fica junto do Entrar.
 - **Rótulo sempre acima do campo**, nunca só dentro dele. O campo Órgão mostra os domínios do GSI (\`GET /gsi-auth/v1/Dominios\`); o rótulo diz "Órgão (domínio da rede)" porque os valores são técnicos (SEGOV.MS).
 - **Formulário de verdade:** \`<form>\` com \`ds-button type="submit"\`. O Enter envia.
-- **O servidor chama o GSI**, nunca o navegador: \`POST /Authenticate\` com \`{ dominio, loginAD, password }\` e depois \`/Usuario/Permissoes\`. No gov.br (OIDC com PKCE), o CPF do \`id_token\` é buscado em \`/Usuario/{CPF}\`.
+- **O servidor chama o GSI**, nunca o navegador: \`POST /Authenticate\` com \`{ dominio, loginAD, password }\` e depois \`/Usuario/Permissoes\`.
+- **"Entrar com gov.br" leva à página do SmartPass** (\`login.dev.pgd.ms.gov.br\`, realm \`plataforma-gov\`), que mostra o botão do gov.br e cuida da contingência. O pedido de autorização é OIDC com PKCE (\`code_challenge_method=S256\`), \`state\` e \`nonce\`; sem PKCE o SmartPass recusa. Na volta, o sistema troca o \`code\` pelo token e busca o CPF em \`/Usuario/{CPF}\` no GSI.
+- **Cada sistema tem o próprio client no SmartPass**, com o \`redirect_uri\` dele. Pedir à X-VIA antes de configurar. **No lab**, o botão usa o client do portal (dev) só para mostrar a página: depois do gov.br, a volta cai no portal, não no SIGEP.
 - **Sem captcha na tela.** A proteção contra tentativas repetidas fica no servidor (bloqueio temporário depois de 5 erros, como no SmartPass).
 - **Erro de senha não diz qual campo errou** ("Usuário ou senha incorretos"), para não ajudar quem tenta adivinhar.
 - **Links:** "Esqueci minha senha" (só com login de rede) e "Precisa de ajuda?". O destino do "Esqueci minha senha" ainda está em aberto: hoje é o Autoatendimento, que vai sair do ar.
 - **Moldura:** \`ds-topbar\` com o selo ms.gov.br em cima e \`ds-info-system\` embaixo, sem menu nem barra do sistema (ninguém entrou ainda).
-- **SmartPass:** quando o sistema migrar para o SmartPass, o login passa a ser só gov.br, na página do SmartPass. Este padrão vale enquanto o sistema usa o GSI direto.`,
+- **Só gov.br:** quando o sistema entra todo pelo SmartPass, a tela própria pode nem existir: o sistema manda direto para a página do SmartPass.`,
     a11y: 'Um só `h1` ("Entrar no SIGEP"). Campos com rótulo visível, `autocomplete` (`username`, `current-password`) e erro ligado por `aria-describedby` (o `ds-input` já faz). Com campo vazio, um resumo no topo (`ds-alert` com papel `alert`) recebe o foco e cada item leva ao campo. "Mostrar senha" é um botão com nome que muda ("Esconder senha"). Funciona só com teclado.',
     fontes: 'Telas atuais do [GSI](https://gsi.ms.gov.br), do Monitor de Acessibilidade e do Responde MS; [gov.br DS: botão Entrar com gov.br](https://www.gov.br/ds/components/sign-in); [GOV.UK: Sign in](https://design-system.service.gov.uk/patterns/create-accounts/); doc do SmartPass (contingência do gov.br).',
   })}
