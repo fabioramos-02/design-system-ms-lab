@@ -1,4 +1,4 @@
-import{u as o,j as e,M as d}from"./blocks-9iza-1t7.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-Cbo1kDhP.js";function r(t){const s={a:"a",code:"code",em:"em",h1:"h1",h2:"h2",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",...o(),...t.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Comece aqui/Referências"}),`
+import{u as o,j as e,M as d}from"./blocks-Cz_CZT5J.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-BqNTN0RU.js";function r(t){const s={a:"a",code:"code",em:"em",h1:"h1",h2:"h2",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",...o(),...t.components};return e.jsxs(e.Fragment,{children:[e.jsx(d,{title:"Comece aqui/Referências"}),`
 `,e.jsx(s.h1,{id:"referências-o-que-adotamos-de-cada-uma",children:"Referências: o que adotamos de cada uma"}),`
 `,e.jsxs(s.p,{children:["Pesquisa feita em 25/11/2026 nas páginas oficiais. Cada linha diz ",e.jsx(s.strong,{children:"o que adotamos"})," e onde está no lab."]}),`
 `,e.jsx(s.h2,{id:"ibm-carbon-sistemas-corporativos-e-dados",children:"IBM Carbon (sistemas corporativos e dados)"}),`

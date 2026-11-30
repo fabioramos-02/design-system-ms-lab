@@ -1,4 +1,4 @@
-import{u as r,j as e,M as n}from"./blocks-9iza-1t7.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-Cbo1kDhP.js";function a(s){const o={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",...r(),...s.components};return e.jsxs(e.Fragment,{children:[e.jsx(n,{title:"Comece aqui/POCs e apresentação"}),`
+import{u as r,j as e,M as n}from"./blocks-Cz_CZT5J.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-BqNTN0RU.js";function a(s){const o={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",...r(),...s.components};return e.jsxs(e.Fragment,{children:[e.jsx(n,{title:"Comece aqui/POCs e apresentação"}),`
 `,e.jsx(o.h1,{id:"pocs-os-padrões-num-produto-de-verdade",children:"POCs: os padrões num produto de verdade"}),`
 `,e.jsx(o.p,{children:`Duas provas de conceito feitas só com os tokens do Design System MS e os padrões deste lab. Os dados são fictícios\r
 e ficam no seu navegador.`}),`

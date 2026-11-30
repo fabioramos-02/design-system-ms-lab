@@ -1,4 +1,4 @@
-import{u as a,j as s,M as n}from"./blocks-9iza-1t7.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-Cbo1kDhP.js";function r(d){const e={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",...a(),...d.components};return s.jsxs(s.Fragment,{children:[s.jsx(n,{title:"Comece aqui/Mapa do que existe"}),`
+import{u as a,j as s,M as n}from"./blocks-Cz_CZT5J.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-BqNTN0RU.js";function r(d){const e={a:"a",code:"code",h1:"h1",h2:"h2",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",...a(),...d.components};return s.jsxs(s.Fragment,{children:[s.jsx(n,{title:"Comece aqui/Mapa do que existe"}),`
 `,s.jsx(e.h1,{id:"não-falta-componente-falta-padrão",children:"Não falta componente. Falta padrão."}),`
 `,s.jsxs(e.p,{children:[`Antes de criar componente, confira o oficial. Mapa feito no\r
 `,s.jsx(e.a,{href:"https://designsystem.digital.ms.gov.br",rel:"nofollow",children:"Storybook do DS MS"})," em 25/11/2026."]}),`
